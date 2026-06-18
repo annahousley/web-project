@@ -1,0 +1,138 @@
+/* 1. Global Page Settings - Explicit Background, Font Color, and Typography */
+body {
+    background-color: #f7f5f8; /* Soft lavender-tinted cream background color */
+    font-family: 'Georgia', 'Times New Roman', serif; /* Elegant, narrative font family */
+    color: #2b223a; /* Deep violet-gray font color */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* 2. Structural Definition: Hero Banner Component (Div 1 Layout) */
+.hero-block {
+    background: linear-gradient(135deg, #4b3f72, #1f1a3a); /* Elegant deep purple gradient block */
+    color: #f7b7a3; /* Pastel coral-gold contrast text color */
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero-block h1 {
+    font-size: 2.6rem;
+    margin: 0 0 15px 0;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+/* 3. Structural Definition: Core Layout Containers (Div 2 & Div 3 Layouts) */
+.main-content-block, .analytics-block {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: #ffffff; /* Contrast white panels */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(75, 63, 114, 0.06); /* Soft violet tinted shadow structure */
+    border: 1px solid #eae6ee;
+}
+
+/* 4. Structural Definition: Nested Lists Formatting Block */
+.eras-chronology {
+    background-color: #fdfbf7;
+    padding: 25px 45px;
+    border-left: 5px solid #dfb2a1; /* Soft rose gold marker border */
+    border-radius: 6px;
+}
+
+.eras-chronology li {
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #4b3f72;
+}
+
+.eras-chronology ul li {
+    margin-bottom: 6px;
+    font-weight: normal;
+    color: #615575; /* Coordinated lighter tone for inner bullet lists */
+}
+
+/* Responsive Media Display Controls */
+.responsive-img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 20px auto;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect ratio block formatting */
+    height: 0;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.tableau-container {
+    margin-top: 30px;
+    border: 1px solid #eae6ee;
+    padding: 12px;
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
+/* Navigation Button Arrays */
+.anchor-button, .nav-link-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    text-decoration: none;
+    border-radius: 25px; /* Clean rounded button profile */
+    font-weight: bold;
+    transition: transform 0.15s, background-color 0.15s;
+    margin: 10px 5px;
+}
+
+.anchor-button {
+    background-color: #f7b7a3;
+    color: #1f1a3a;
+}
+
+.anchor-button:hover {
+    background-color: #f4f1de;
+    transform: translateY(-1px);
+}
+
+.nav-link-btn {
+    color: #ffffff;
+}
+
+.portfolio-btn {
+    background-color: #4b3f72;
+}
+
+.portfolio-btn:hover {
+    background-color: #382e56;
+}
+
+.webapp-btn {
+    background-color: #c44569; /* Dynamic pop color for the game trigger link */
+}
+
+.webapp-btn:hover {
+    background-color: #cf5478;
+}
+
+.scroll-top {
+    color: #4b3f72;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+}

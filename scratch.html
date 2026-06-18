@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Sandbox - Taylor Swift Album Analysis</title>
+    <!-- Links to your separate Scratch Stylesheet (Custom CSS 2) -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Modern Tableau Embedded API Library (Enables rendering on local previews) -->
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+
+    <!-- On-Page Anchor Destination Target -->
+    <div id="top-of-page"></div>
+
+    <!-- Div 1: Hero / Welcome Banner Section -->
+    <div class="hero-block">
+        <h1>The Definitive Album Ranking &amp; Age Matrix</h1>
+        <p>Analyzing Taylor Swift's discography, writing milestones, and critical reception rankings.</p>
+        
+        <!-- Persistent Primary Navigation Bridge -->
+        <div style="margin: 20px 0;">
+            <a href="webapp.html" class="nav-link-btn webapp-btn" style="font-size: 1.1rem; padding: 14px 30px;">⚡ Launch Taylor Swift Guessing Game App ⚡</a>
+        </div>
+        
+        <!-- On-Page Anchor Link -->
+        <a href="#tableau-metrics" class="anchor-button">Jump to Chart &amp; Streaming Analytics</a>
+    </div>
+
+    <!-- Div 2: Core Project Content Block (The Chronological Rankings) -->
+    <div class="main-content-block">
+        <h2>Discography Review &amp; Writing Milestones</h2>
+        <p>A look at how her storytelling evolved based on her life milestones. Here is a curated ranking of her iconic body of work alongside a breakdown of her age during the writing process of each album cycle.</p>
+        
+        <h3>Album Tier Standouts &amp; Writing Chronology</h3>
+        <ol class="eras-chronology">
+            <li><strong>The Masterpiece Tier (Top Ranked)</strong>
+                <ul>
+                    <li><em>Folklore (Rank 1):</em> Written entirely during isolation at **age 30**. A complete departure into indie-folk anthology storytelling.</li>
+                    <li><em>All Too Well / Red (Rank 2):</em> Written primarily at **ages 21 and 22**. The definitive emotional opus of her crossover era.</li>
+                    <li><em>1989 (Rank 3):</em> Written at **ages 23 and 24**. A flawless, chart-topping pop blockbuster transformation.</li>
+                </ul>
+            </li>
+            <li><strong>The Critical Acclaim Tier</strong>
+                <ul>
+                    <li><em>Midnights (Rank 4):</em> Written at **age 32**. A concept album exploring sleepless nights scattered throughout her life.</li>
+                    <li><em>Speak Now (Rank 5):</em> Written at **ages 18 and 20**. Notably written completely solo with no co-writers to prove her foundational worth.</li>
+                    <li><em>Evermore (Rank 6):</em> Written at **age 30** as a companion piece to Folklore, extending her woodland fantasy mythos.</li>
+                </ul>
+            </li>
+            <li><strong>The Core Foundation Tier</strong>
+                <ul>
+                    <li><em>Fearless (Rank 7):</em> Written at **ages 16 and 18**. The record that won her first Album of the Year GRAMMY.</li>
+                    <li><em>Reputation (Rank 8):</em> Written at **age 27**. A heavy synth-pop response to media scrutiny and personal reclamation.</li>
+                    <li><em>Lover (Rank 9):</em> Written at **age 29**. A bright, romantic celebration of security and self-acceptance.</li>
+                    <li><em>Taylor Swift Debut (Rank 10):</em> Written between **ages 14 and 16**. The self-titled country project that launched her career.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- Rubric Requirement: Custom Image Asset -->
+        <div class="image-showcase">
+            <h3>Visual Narrative &amp; Stage Configuration</h3>
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Live concert stage lighting representing a major stadium tour production" class="responsive-img">
+        </div>
+
+        <!-- Rubric Requirement: Embedded YouTube Video (Unrestricted Universal Embed) -->
+        <div class="video-showcase">
+            <h3>Visual Narrative: Global Phenomenon</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/8xg3vE8Ie_E" title="Taylor Swift - Love Story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Div 3: Analytics Dashboard & Navigation Footer Block -->
+    <div id="tableau-metrics" class="analytics-block">
+        <h2>Streaming Data &amp; Spotify Audio Analytics</h2>
+        <p>Interactive dashboard tracking career audio features, danceability, loudness, and metric distributions across all albums.</p>
+
+        <!-- Rubric Requirement: Modern, Cross-Origin Safe Embedded Tableau Web Component -->
+        <div class="tableau-container" style="min-height: 600px;">
+            <tableau-viz id="tableauViz" 
+                src="https://public.tableau.com/views/TaylorSwiftSpotifyData_17594398833870/Taylor_Swift_Spotify_Data" 
+                height="600px" 
+                width="100%" 
+                toolbar="bottom" 
+                hide-tabs>
+            </tableau-viz>
+        </div>
+
+        <!-- Rubric Requirement: Solid clear navigation linking back to Bootstrap/Main Home -->
+        <div class="navigation-links">
+            <a href="index.html" class="nav-link-btn portfolio-btn">← Back to Resume Home Page</a>
+            <a href="webapp.html" class="nav-link-btn webapp-btn">Play Taylor Swift Guessing Game →</a>
+            <br><br>
+            <a href="#top-of-page" class="scroll-top">Back to top ↑</a>
+        </div>
+    </div>
+
+</body>
+</html>

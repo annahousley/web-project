@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taylor Swift Lyric Challenge Game</title>
+    <style>
+        body {
+            background-color: #1e1b18;
+            font-family: 'Georgia', serif;
+            color: #f4f1de;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card {
+            width: 100%;
+            max-width: 600px;
+            background-color: #3d348b;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid #7678ed;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #f7b7a3;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .score-board {
+            font-size: 1.1rem;
+            color: #f7b7a3;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .lyric-box {
+            background-color: #1a1830;
+            border-left: 5px solid #f7b7a3;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .option-btn {
+            background-color: #f4f1de;
+            color: #3d348b;
+            border: 2px solid transparent;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background-color: #f7b7a3;
+            transform: translateY(-2px);
+        }
+
+        .feedback-message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .correct { color: #4adc93; }
+        .incorrect { color: #f25c54; }
+
+        .next-btn {
+            margin-top: 25px;
+            background-color: #f7b7a3;
+            color: #3d348b;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+        }
+
+        .next-btn:hover { background-color: #f4f1de; }
+
+        .app-footer {
+            margin-top: 30px;
+            border-top: 1px solid #7678ed;
+            padding-top: 20px;
+        }
+
+        .back-link {
+            color: #f7b7a3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover { color: #f4f1de; }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h1>The Lyric Challenge</h1>
+        <p style="color: #e2cfea; margin-top:0;">Can you identify the Taylor Swift song?</p>
+        
+        <div class="score-board">Score: <span id="currentScore">0</span> / <span id="totalQuestions">0</span></div>
+
+        <div class="lyric-box" id="lyricDisplay">Loading lyrics...</div>
+
+        <div class="options-container" id="optionsBox"></div>
+
+        <div class="feedback-message" id="feedbackDisplay"></div>
+
+        <button class="next-btn" id="nextQuestionBtn" onclick="loadNextChallenge()">Next Song →</button>
+
+        <div class="app-footer">
+            <a href="scratch.html" class="back-link">← Return to Scratch Workspace</a>
+        </div>
+    </div>
+
+    <script>
+        // Game Question Pool Data
+        const challengePool = [
+            {
+                lyrics: "“Devils roll their eyes, angels flip their hair. Mischief, in my soul, can you feel it in the air?”",
+                correctAnswer: "Cruel Summer",
+                options: ["Cruel Summer", "Blank Space", "August", "Style"]
+            },
+            {
+                lyrics: "“But I knew you'd linger like a tattoo kiss, I knew you'd haunt all of my what-ifs.”",
+                correctAnswer: "cardigan",
+                options: ["exile", "cardigan", "willow", "the 1"]
+            },
+            {
+                lyrics: "“Say you'll remember me standing in a nice dress, staring at the sunset, babe.”",
+                correctAnswer: "Wildest Dreams",
+                options: ["Style", "Wildest Dreams", "Enchanted", "Delicate"]
+            },
+            {
+                lyrics: "“You take my hand and drag me headfirst, fearless.”",
+                correctAnswer: "Fearless",
+                options: ["Love Story", "You Belong With Me", "Fearless", "Fifteen"]
+            },
+            {
+                lyrics: "“Cause there we are again in the middle of the night, we dance around the kitchen in the refrigerator light.”",
+                correctAnswer: "All Too Well",
+                options: ["Red", "All Too Well", "Treacherous", "Holy Ground"]
+            }
+        ];
+
+        let activeIndex = 0;
+        let runningScore = 0;
+        let roundCounter = 0;
+        let inputLocked = false;
+
+        function loadNextChallenge() {
+            if (roundCounter >= challengePool.length) {
+                // Game Over Loop Setup
+                document.getElementById('lyricDisplay').innerText = "✨ Game Over! You are a true Swiftie. ✨";
+                document.getElementById('optionsBox').innerHTML = "";
+                document.getElementById('feedbackDisplay').innerHTML = `Final Stats: ${runningScore} out of ${roundCounter} correct!`;
+                document.getElementById('nextQuestionBtn').style.display = "none";
+                return;
+            }
+
+            inputLocked = false;
+            document.getElementById('feedbackDisplay').innerText = "";
+            document.getElementById('nextQuestionBtn').style.display = "none";
+
+            let currentItem = challengePool[activeIndex];
+            document.getElementById('lyricDisplay').innerText = currentItem.lyrics;
+
+            // Generate Button Layout Arrays
+            const optionsBox = document.getElementById('optionsBox');
+            optionsBox.innerHTML = "";
+
+            currentItem.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.innerText = option;
+                button.onclick = () => evaluationSelection(option, currentItem.correctAnswer);
+                optionsBox.appendChild(button);
+            });
+
+            activeIndex = (activeIndex + 1) % challengePool.length;
+        }
+
+        function evaluationSelection(userSelection, correctSelection) {
+            if (inputLocked) return;
+            inputLocked = true;
+
+            roundCounter++;
+            const feedback = document.getElementById('feedbackDisplay');
+
+            if (userSelection === correctSelection) {
+                runningScore++;
+                feedback.innerText = "Correct! ✨";
+                feedback.className = "feedback-message correct";
+            } else {
+                feedback.innerText = `Incorrect. It was "${correctSelection}"`;
+                feedback.className = "feedback-message incorrect";
+            }
+
+            document.getElementById('currentScore').innerText = runningScore;
+            document.getElementById('totalQuestions').innerText = roundCounter;
+            document.getElementById('nextQuestionBtn').style.display = "inline-block";
+        }
+
+        // Initialize First Round
+        loadNextChallenge();
+    </script>
+</body>
+</html>
